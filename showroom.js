@@ -1,0 +1,230 @@
+'use strict';
+const one = (selector, root = document) => root.querySelector(selector);
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+document.documentElement.classList.add('js');
+const menu = one('.menu');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  one('use', menu).setAttribute('href', open ? '#close' : '#hamb');
+}
+menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) setMenu(false);
+});
+document.addEventListener('focusin', e => {
+  if (!e.target.closest('header')) setMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+// A mudança de enquadramento pede uma dissolução, sem alinhar à força os dois painéis.
+const hero = one('#inicio');
+const stage = one('.stage');
+const range = one('.slider input');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const layer = one('.reveal');
+const finalScene = one('img', layer);
+function compare(value) {
+  const fraction = value / 100;
+  const opacity = Math.min(1, fraction * 2.4);
+  layer.style.opacity = opacity;
+  const edge = 112 - 124 * fraction;
+  layer.style.maskImage = reduced.matches ? 'none' :
+    'linear-gradient(90deg, transparent ' + (edge - 12) + '%, black ' + (edge + 12) + '%)';
+  finalScene.style.transform = reduced.matches ? 'none' : 'translateX(' + (1 - fraction) * 3.5 + '%) scale(' + (1 + (1 - fraction) * 0.07) + ')';
+  range.value = value;
+  range.setAttribute('aria-valuetext', value === 0 ? 'Montagem' :
+    value === 100 ? 'Ambiente pronto' : value + '% do ambiente pronto');
+  range.parentElement.style.setProperty('--pct', fraction);
+}
+let pending = false;
+function scrollFrame() {
+  pending = false;
+  if (reduced.matches) return;
+  const travel = hero.offsetHeight - stage.offsetHeight;
+  if (travel > 0) compare(Math.round(100 * Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / travel))));
+}
+function requestFrame() {
+  if (!pending) {
+    pending = true;
+    requestAnimationFrame(scrollFrame);
+  }
+}
+function configureMotion() {
+  hero.classList.toggle('scrollable', !reduced.matches);
+  if (reduced.matches) compare(100);
+  else requestFrame();
+}
+reduced.addEventListener('change', configureMotion);
+configureMotion();
+window.addEventListener('resize', requestFrame);
+window.addEventListener('scroll', () => {
+  if (!reduced.matches && (scrollY <= hero.offsetHeight || range.value !== '100')) requestFrame();
+}, {passive: true});
+range.oninput = () => compare(range.valueAsNumber);
+all('[data-value]').forEach(button => button.onclick = () => compare(Number(button.dataset.value)));
+
+// O diálogo nativo mantém o foco dentro da galeria e devolve-o ao fechar.
+const dialogue = one('dialog');
+const screen = one('.screen');
+const enlarged = one('img', screen);
+const [prev, next] = all('button', screen);
+const thumbs = one('.thumbs');
+let photos = [], index = 0, trigger;
+function selectPhoto(position) {
+  index = (position + photos.length) % photos.length;
+  const photo = photos[index];
+  enlarged.src = photo.src;
+  enlarged.alt = photo.alt;
+  one('.caption').textContent = photo.alt;
+  all('button', thumbs).forEach((item,i) => item.setAttribute('aria-current', String(i === index)));
+  thumbs.children[index].scrollIntoView({block:'nearest', inline:'nearest'});
+}
+function openGallery(anchor) {
+  trigger = anchor;
+  const photo = one('img', anchor);
+  const article = anchor.closest('article') || all('article').find(card =>
+    all('img', card).some(img => img.src === photo.src));
+  photos = all('img', article);
+  one('#gallery-title').textContent = one('h3', article).textContent;
+  const contact = one('.category-link', article);
+  one('.viewer a').href = contact.href;
+  one('.viewer a span').textContent = contact.textContent;
+  thumbs.replaceChildren(...photos.map((img,i) => {
+    const button = document.createElement('button');
+    if (i > 0 && photos[i - 1].dataset.set !== img.dataset.set) button.classList.add("separate");
+    button.append(img.cloneNode());
+    button.onclick = () => selectPhoto(i);
+    return button;
+  }));
+  prev.hidden = next.hidden = thumbs.hidden = photos.length < 2;
+  dialogue.showModal();
+  selectPhoto(photos.findIndex(img => img.src === photo.src));
+}
+if (dialogue.showModal) {
+  all('[data-photo],[data-zoom]').forEach(anchor => {
+    anchor.onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openGallery(anchor);
+    };
+  });
+}
+one('.bar button').onclick = () => dialogue.close();
+dialogue.onclose = () => trigger.focus({preventScroll:true});
+prev.onclick = () => selectPhoto(index - 1);
+next.onclick = () => selectPhoto(index + 1);
+dialogue.onkeydown = e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    selectPhoto(index + (e.key === 'ArrowLeft' ? -1 : 1));
+  }
+};
+let startTouch;
+screen.ontouchstart = e => { startTouch = e.touches.length === 1 ? e.touches[0] : null; };
+screen.ontouchend = e => {
+  if (!startTouch) return;
+  const end = e.changedTouches[0];
+  const dx = end.clientX - startTouch.clientX;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - startTouch.clientY)) {
+    selectPhoto(index + (dx < 0 ? 1 : -1));
+  }
+  startTouch = null;
+};
+
+const states = all('.cabinet .zoom');
+const toggles = all('.switch button');
+function cabinet(active) {
+  states.forEach((state,i) => {
+    state.hidden = active !== i;
+    toggles[i].setAttribute('aria-pressed', String(i === active));
+  });
+}
+toggles.forEach((button,i) => button.onclick = () => cabinet(i));
+cabinet(0);
+
+// Nenhum dado sai do navegador até o visitante abrir o link de revisão.
+const form = one('form');
+const steps = all('fieldset', form);
+const review = one('.review');
+const back = one('.back');
+const submit = one('[type=submit]');
+let current = 0;
+function showStep(n, focus = true) {
+  current = n;
+  const last = n === steps.length;
+  one("#privacidade").hidden = n < 3;
+  steps.forEach((field,i) => {
+    field.hidden = field.disabled = i !== n;
+  });
+  back.hidden = n === 0;
+  submit.hidden = last;
+  review.hidden = !last;
+  one('.progress span').textContent = last ? 'Revisão' : 'Etapa ' + (n + 1) + ' de 4';
+  one('progress').value = Math.min(n + 1, steps.length);
+  one('span',submit).textContent = n === 3 ? 'Revisar mensagem' : 'Continuar';
+  if (focus) {
+    const heading = last ? one('h3', review) : one('legend',steps[n]);
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    if (heading.getBoundingClientRect().top < 0 || form.getBoundingClientRect().bottom > innerHeight) {
+      form.scrollIntoView({block:'start'});
+    }
+  }
+}
+form.onsubmit = event => {
+  event.preventDefault();
+  if (current === steps.length) return;
+  if (current === steps.length - 1) {
+    steps.forEach(step => step.disabled = false);
+    const lines = ['Olá, Bello Lar! Quero conversar sobre um projeto de móveis sob medida.', ''];
+    for (const [name, value] of new FormData(form)) {
+      if (value.trim()) lines.push(name + ': ' + value.trim());
+    }
+    const message = lines.join('\n');
+    one('p', review).textContent = message;
+    one('a', review).href = 'https://wa.me/5511963344769?text=' + encodeURIComponent(message);
+  }
+  showStep(current + 1);
+};
+back.onclick = () => showStep(current - 1);
+showStep(0,false);
+form.hidden = false;
+all('.enhanced').forEach(item => item.classList.remove('enhanced'));
+
+const float = one('.float');
+const inView = new Set();
+const visibility = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) inView.add(entry.target);
+    else inView.delete(entry.target);
+  }
+  float.hidden = inView.size !== 0;
+});
+all('#inicio,#projeto,.end,footer').forEach(section => visibility.observe(section));
+
+// Em telas estreitas, recolher o atalho se ele cobrir texto ou controles.
+let clearance;
+function watchCorner() {
+  clearance?.disconnect();
+  float.classList.remove('covered');
+  if (innerWidth > 1200) return;
+  const occupied = new Set();
+  const margin = '-' + Math.max(0, innerHeight - 82) + 'px 0px 0px -' + Math.max(0, innerWidth - 78) + 'px';
+  clearance = new IntersectionObserver(entries => {
+    for (const item of entries) {
+      if (item.isIntersecting) occupied.add(item.target);
+      else occupied.delete(item.target);
+    }
+    float.classList.toggle('covered', occupied.size > 0);
+  }, {rootMargin:margin});
+  all('main p,main h2,main h3,main .line,figcaption,.zoom span,.switch,video,.quality ul')
+    .forEach(element => clearance.observe(element));
+}
+watchCorner();
+window.addEventListener('resize', watchCorner);

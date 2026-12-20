@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bello Lar | Móveis sob medida e design de interiores</title>
+<meta name="description" content="Explore móveis planejados da Bello Lar para cozinhas, salas, dormitórios e outros ambientes. Veja projetos reais e conte sua ideia pelo WhatsApp.">
+<meta name="theme-color" content="#351508">
+<link rel="canonical" href="https://olegariotech-site.github.io/bello-lar-sob-medida/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://olegariotech-site.github.io/bello-lar-sob-medida/">
+<meta property="og:title" content="Bello Lar | Móveis sob medida e design de interiores">
+<meta property="og:description" content="Seu espaço. Sua essência. Nossa arte. Conheça os ambientes e comece seu projeto exclusivo.">
+<meta property="og:image" content="https://olegariotech-site.github.io/bello-lar-sob-medida/assets/hero/bello-lar-hero-02-finalizado.png">
+<meta property="og:image:alt" content="Ilustração de sala com painel ripado e luz indireta">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/brand/favicon.png" type="image/png">
+<link rel="preload" href="assets/hero/bello-lar-hero-01-montagem-1080.webp" media="(max-width: 760px)" as="image" fetchpriority="high">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Bello Lar",
+  "url": "https://olegariotech-site.github.io/bello-lar-sob-medida/",
+  "logo": "https://olegariotech-site.github.io/bello-lar-sob-medida/assets/brand/bello-lar-logo-signature.png",
+  "telephone": "+5511963344769",
+  "sameAs": [
+    "https://www.instagram.com/bello_larsobmedida/"
+  ],
+  "description": "Design de interiores e móveis sob medida."
+}
+</script>
+<script src="showroom.js" defer></script>
+</head>
+<body>
+<button type="button" id="entrada" hidden aria-label="Pular abertura da Bello Lar">
+  <img width="256" height="256" src="assets/brand/signature.webp" alt="">
+  <span>Pular abertura <span aria-hidden="true">›</span></span>
+</button>
+<script>
+// A página continua carregando por baixo da abertura. Na dúvida, exiba o site.
+(() => {
+  // Reserve espaço para os controles e adie as miniaturas durante a leitura do HTML.
+  const root = document.documentElement;
+  root.classList.add("iniciando");
+  window.addEventListener("DOMContentLoaded", () => root.classList.remove("iniciando"), {once: true});
+  const entrance = document.getElementById('entrada');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  try {
+    const key = 'bello-lar.entrada';
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch { return; }
+  if (preference.matches || location.hash || document.hidden) return;
+
+  const events = new AbortController();
+  const options = {signal: events.signal, passive: true};
+  function dismiss() {
+    clearTimeout(limit);
+    events.abort();
+    entrance.remove();
+  }
+  const limit = setTimeout(dismiss, 1750);
+  entrance.addEventListener('click', dismiss, options);
+  entrance.addEventListener('animationend', event => {
+    if (event.animationName === 'entrada-saida') dismiss();
+  }, options);
+  for (const event of ['keydown', 'wheel', 'touchmove', 'scroll', 'pagehide']) {
+    window.addEventListener(event, dismiss, options);
+  }
+  document.addEventListener('visibilitychange', dismiss, options);
+  preference.addEventListener('change', dismiss, options);
+  entrance.querySelector('img').addEventListener('error', dismiss, options);
+
+  // Distribuição em espiral para evitar fileiras ou aglomerações.
+  const count = innerWidth < 760 ? 46 : 80;
+  for (let i = 0; i < count; i++) {
+    const spark = document.createElement('i');
+    spark.style.setProperty('--angle', (i * 137.508) + 'deg');
+    spark.style.setProperty('--radius', (25 + i * 17 % 42) + 'vmax');
+    spark.style.setProperty('--delay', (i * 67 % 310) + 'ms');
+    spark.style.setProperty('--size', (1 + i % 5 * 0.55) + 'px');
+    entrance.append(spark);
+  }
+  entrance.hidden = false;
+})();
+</script>
+
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M3.6 17.1a10 10 0 1 1 3.5 3.5L2 22Z"/><path fill="currentColor" stroke="none" d="M8 6.5q.9-.15 1.2.6l1 2.1q.2.5-.8 1.6-.3.4 0 .9 1.1 1.9 3.5 2.9.4.2.7-.2l1-1.2q.3-.3.9 0l2.2 1q.4.2.2 1.2-.3 1.9-2.9 2-3.2-.2-6.4-3.5Q5.3 10.1 6.7 7.6 7.1 6.8 8 6.5"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+<symbol id="hamb" viewBox="0 0 24 24"><path d="M1 8h22M7 16h16"/></symbol>
+</svg>
+<a class="skip" href="#ambientes">Pular para os ambientes</a>
+<main>
+<section id="inicio" aria-label="Da montagem ao ambiente pronto">
+<div class="stage">
+<picture><source media="(max-width: 760px)" srcset="assets/hero/bello-lar-hero-01-montagem-1080.webp">
+<img class="scene" width="1672" height="941" fetchpriority="high" src="assets/hero/bello-lar-hero-01-montagem.webp" alt="Ilustração do painel em montagem com as peças à frente"></picture>
+<picture class="reveal"><source media="(max-width: 760px)" srcset="assets/hero/bello-lar-hero-02-finalizado-1080.webp">
+<img class="scene" width="1672" height="941" fetchpriority="low" src="assets/hero/bello-lar-hero-02-finalizado.webp" alt="Ilustração do painel iluminado com a TV instalada"></picture>
+<header>
+<a href="#inicio" class="brand"><img width="96" height="96" src="assets/brand/signature.webp" alt="Bello Lar"></a>
+<button class="menu enhanced" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="#hamb"/></svg></button>
+<nav id="nav" aria-label="Principal"><a href="#ambientes">Ambientes</a><a href="#projetos">Projetos</a><a href="#solucoes">Soluções</a><a href="#qualidade">Qualidade</a><a href="#projeto">Meu projeto</a></nav>
+<a class="contact" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Conheci%20a%20Bello%20Lar%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg> Fale conosco</a>
+</header>
+<div class="headline">
+<p class="kicker">Móveis sob medida</p>
+<h1>Seu espaço.<br>Sua essência.<br><em>Nossa arte.</em></h1>
+<div class="actions">
+<a href="#projeto" class="btn">Comece seu projeto exclusivo <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+<a href="#ambientes" class="line">Explore nossos ambientes <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+</div>
+</div>
+<div class="tools">
+<a class="hint enhanced" href="#projetos"><i></i> Deslize e descubra a transformação.</a>
+<div class="comparison">
+<div class="slider enhanced">
+<button data-value="0">Montagem</button>
+<label><input type="range" min="0" max="100" value="0" aria-label="Comparar montagem e ambiente pronto"><span><svg class="icon" aria-hidden="true"><use href="#swap"/></svg></span></label>
+<button data-value="100">Ambiente pronto</button>
+</div>
+<small>Imagens ilustrativas criadas com IA</small>
+</div></div>
+</div>
+<noscript><img class="still" src="assets/hero/bello-lar-hero-02-finalizado.webp" alt="Ilustração do painel pronto"></noscript>
+</section>
+
+<section id="projetos" class="wrap feature">
+<div class="editorial"><a data-zoom class="zoom" href="assets/images/salas/bello-lar-painel-tv-ripado-led-frontal-03.webp"><img data-set="3" loading="lazy" width="1204" height="1600" src="assets/images/salas/bello-lar-painel-tv-ripado-led-frontal-03.webp" alt="Painel de TV com ripas claras, iluminação indireta e rack suspenso"><span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><a data-zoom class="zoom" href="assets/images/salas/bello-lar-painel-tv-ripado-led-lateral-02.webp"><img data-set="3" loading="lazy" width="1204" height="1600" src="assets/images/salas/bello-lar-painel-tv-ripado-led-lateral-02.webp" alt="Vista lateral da prateleira superior e do rack branco"><span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a></div>
+<div><p class="kicker">Bello Lar · Projeto em destaque</p>
+<h2>Da estrutura ao acabamento, <em>cada detalhe tem um propósito.</em></h2>
+<p>Este é o painel que inspirou a abertura. A luz contorna a TV, o ripado dá ritmo à parede e o rack suspenso deixa o piso livre.</p>
+<p>Na Bello Lar, o design de interiores começa com uma conversa sobre como você vive e o que faz falta na sua casa.</p>
+<a class="line" href="#salas">Conheça as salas <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+</section>
+
+<section id="ambientes" class="wrap showroom">
+<p class="kicker">Projetos realizados</p>
+<h2>Explore nossos <em>ambientes</em></h2>
+<p>Design personalizado. Funcionalidade inteligente. Elegância em cada detalhe.</p>
+<div class="cards">
+<article id="cozinhas">
+ <a class="cover" href="assets/images/cozinhas/bello-lar-cozinha-integrada-nicho-led-07.webp" data-photo><img data-set="7" loading="lazy" width="1204" height="1600" src="assets/images/cozinhas/bello-lar-cozinha-integrada-nicho-led-07.webp" alt="Cozinha integrada com bancada escura e nicho iluminado"><h3>Cozinhas <svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3></a>
+ <div class="extras"><a href="assets/images/cozinhas/bello-lar-cozinha-divisoria-ripada-47.webp" data-photo><img data-set="47" loading="lazy" width="1204" height="1600" src="assets/images/cozinhas/bello-lar-cozinha-divisoria-ripada-47.webp" alt="Bancada de cozinha entre duas divisórias ripadas"></a><a href="assets/images/cozinhas/bello-lar-torre-eletrodomesticos-cristaleira-led-20.webp" data-photo><img data-set="20" loading="lazy" width="1204" height="1600" src="assets/images/cozinhas/bello-lar-torre-eletrodomesticos-cristaleira-led-20.webp" alt="Torre com forno, micro-ondas e cristaleira iluminada"></a><a href="assets/images/cozinhas/bello-lar-cristaleira-led-vista-frontal-21.webp" data-photo><img data-set="20" loading="lazy" width="1204" height="1600" src="assets/images/cozinhas/bello-lar-cristaleira-led-vista-frontal-21.webp" alt="Vista frontal das prateleiras de vidro ao lado da torre"></a></div>
+ <a class="category-link" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Vi%20a%20galeria%20de%20cozinhas%20da%20Bello%20Lar%20e%20gostaria%20de%20conversar%20sobre%20uma%20cozinha." target="_blank" rel="noopener noreferrer">Planejar uma cozinha <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</article>
+<article id="salas">
+ <a class="cover" href="assets/images/salas/bello-lar-painel-tv-ripado-led-frontal-03.webp" data-photo><img data-set="3" loading="lazy" width="1204" height="1600" src="assets/images/salas/bello-lar-painel-tv-ripado-led-frontal-03.webp" alt="Painel de TV com ripas claras, iluminação indireta e rack suspenso"><h3>Salas <svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3></a>
+ <div class="extras"><a href="assets/images/salas/bello-lar-painel-tv-ripado-led-lateral-02.webp" data-photo><img data-set="3" loading="lazy" width="1204" height="1600" src="assets/images/salas/bello-lar-painel-tv-ripado-led-lateral-02.webp" alt="Vista lateral da prateleira superior e do rack branco"></a><a href="assets/images/salas/bello-lar-painel-tv-ripado-madeira-led-35.webp" data-photo><img data-set="35" loading="lazy" width="1204" height="1600" src="assets/images/salas/bello-lar-painel-tv-ripado-madeira-led-35.webp" alt="Painel amadeirado com iluminação acima da televisão"></a><a href="assets/images/salas/bello-lar-painel-tv-madeira-armarios-cinza-30.webp" data-photo><img data-set="30" loading="lazy" width="1204" height="1600" src="assets/images/salas/bello-lar-painel-tv-madeira-armarios-cinza-30.webp" alt="Painel com plantas na prateleira e armários cinza"></a><a href="assets/images/salas/bello-lar-painel-tv-ripado-assimetrico-25.webp" data-photo><img data-set="25" loading="lazy" width="1204" height="1600" src="assets/images/salas/bello-lar-painel-tv-ripado-assimetrico-25.webp" alt="Painel assimétrico com ripado em uma das laterais"></a><a href="assets/images/salas/bello-lar-rack-baixo-nicho-madeira-45.webp" data-photo><img data-set="45" loading="lazy" width="1204" height="1600" src="assets/images/salas/bello-lar-rack-baixo-nicho-madeira-45.webp" alt="Rack baixo com portas cinza e nichos abertos"></a><a href="assets/images/salas/bello-lar-rack-sob-janela-frontal-50.webp" data-photo><img data-set="50" loading="lazy" width="1204" height="1600" src="assets/images/salas/bello-lar-rack-sob-janela-frontal-50.webp" alt="Rack com nichos de madeira sob a janela"></a><a href="assets/images/salas/bello-lar-rack-sob-janela-lateral-direita-49.webp" data-photo><img data-set="50" loading="lazy" width="1204" height="1600" src="assets/images/salas/bello-lar-rack-sob-janela-lateral-direita-49.webp" alt="Lateral do rack acompanhando o ângulo da janela"></a></div>
+ <a class="category-link" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Vi%20a%20galeria%20de%20salas%20da%20Bello%20Lar%20e%20gostaria%20de%20conversar%20sobre%20uma%20sala." target="_blank" rel="noopener noreferrer">Planejar uma sala <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</article>
+<article id="dormitorios">
+ <a class="cover" href="assets/images/dormitorios/bello-lar-cabeceira-led-porta-integrada-19.webp" data-photo><img data-set="19" loading="lazy" width="1204" height="1600" src="assets/images/dormitorios/bello-lar-cabeceira-led-porta-integrada-19.webp" alt="Cabeceira com luz indireta e porta integrada ao painel"><h3>Dormitórios <svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3></a>
+ <div class="extras"><a href="assets/images/dormitorios/bello-lar-painel-madeira-gaveteiro-suspenso-12.webp" data-photo><img data-set="12" loading="lazy" width="1204" height="1600" src="assets/images/dormitorios/bello-lar-painel-madeira-gaveteiro-suspenso-12.webp" alt="Painel amadeirado com gaveteiro suspenso"></a></div>
+ <a class="category-link" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Vi%20a%20galeria%20de%20dormit%C3%B3rios%20da%20Bello%20Lar%20e%20gostaria%20de%20conversar%20sobre%20um%20dormit%C3%B3rio." target="_blank" rel="noopener noreferrer">Planejar um dormitório <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</article>
+<article id="closets">
+ <a class="cover" href="assets/images/closets/bello-lar-closet-gavetas-abertas-frontal-38.webp" data-photo><img data-set="38" loading="lazy" width="1204" height="1600" src="assets/images/closets/bello-lar-closet-gavetas-abertas-frontal-38.webp" alt="Closet com prateleiras centrais e gavetas abertas"><h3>Closets <svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3></a>
+ <div class="extras"><a href="assets/images/closets/bello-lar-closet-gavetas-abertas-lateral-39.webp" data-photo><img data-set="38" loading="lazy" width="1204" height="1600" src="assets/images/closets/bello-lar-closet-gavetas-abertas-lateral-39.webp" alt="Vista lateral do closet com cabideiros"></a></div>
+ <a class="category-link" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Vi%20a%20galeria%20de%20closets%20da%20Bello%20Lar%20e%20gostaria%20de%20conversar%20sobre%20um%20closet." target="_blank" rel="noopener noreferrer">Planejar um closet <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</article>
+<article id="banheiros">
+ <a class="cover" href="assets/images/banheiros/bello-lar-gabinete-espelho-iluminado-17.webp" data-photo><img data-set="17" loading="lazy" width="1204" height="1600" src="assets/images/banheiros/bello-lar-gabinete-espelho-iluminado-17.webp" alt="Gabinete suspenso com espelho e nichos iluminados"><h3>Banheiros <svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3></a>
+ <div class="extras"><a href="assets/images/banheiros/bello-lar-gabinete-cinza-vista-frontal-27.webp" data-photo><img data-set="27" loading="lazy" width="1204" height="1600" src="assets/images/banheiros/bello-lar-gabinete-cinza-vista-frontal-27.webp" alt="Gabinete cinza sob bancada de canto"></a><a href="assets/images/banheiros/bello-lar-gabinete-cinza-nicho-lateral-26.webp" data-photo><img data-set="27" loading="lazy" width="1204" height="1600" src="assets/images/banheiros/bello-lar-gabinete-cinza-nicho-lateral-26.webp" alt="Nicho lateral embutido no gabinete de banheiro"></a></div>
+ <a class="category-link" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Vi%20a%20galeria%20de%20banheiros%20da%20Bello%20Lar%20e%20gostaria%20de%20conversar%20sobre%20um%20banheiro." target="_blank" rel="noopener noreferrer">Planejar um banheiro <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</article>
+<article id="escritorios">
+ <a class="cover" href="assets/images/escritorios/bello-lar-home-office-nichos-madeira-cinza-56.webp" data-photo><img data-set="56" loading="lazy" width="1204" height="1600" src="assets/images/escritorios/bello-lar-home-office-nichos-madeira-cinza-56.webp" alt="Escrivaninha cinza com nichos amadeirados"><h3>Escritórios <svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3></a>
+ <div class="extras"><a href="assets/images/escritorios/bello-lar-home-office-painel-amadeirado-led-11.webp" data-photo><img data-set="11" loading="lazy" width="899" height="1599" src="assets/images/escritorios/bello-lar-home-office-painel-amadeirado-led-11.webp" alt="Bancada de trabalho com faixas de luz no painel de madeira"></a><a href="assets/images/escritorios/bello-lar-escrivaninha-armarios-brancos-led-33.webp" data-photo><img data-set="33" loading="lazy" width="1204" height="1600" src="assets/images/escritorios/bello-lar-escrivaninha-armarios-brancos-led-33.webp" alt="Armários brancos com luz sobre a mesa de trabalho"></a><a href="assets/images/escritorios/bello-lar-escritorio-ripado-led-01.webp" data-photo><img data-set="1" loading="lazy" width="966" height="1288" src="assets/images/escritorios/bello-lar-escritorio-ripado-led-01.webp" alt="Escritório com ripado contínuo da parede ao teto"></a><a href="assets/images/escritorios/bello-lar-escrivaninha-branca-estantes-29.webp" data-photo><img data-set="29" loading="lazy" width="1204" height="1600" src="assets/images/escritorios/bello-lar-escrivaninha-branca-estantes-29.webp" alt="Escrivaninha branca entre nichos na parede verde"></a><a href="assets/images/escritorios/bello-lar-estante-branca-geometrica-28.webp" data-photo><img data-set="28" loading="lazy" width="1204" height="1600" src="assets/images/escritorios/bello-lar-estante-branca-geometrica-28.webp" alt="Estante branca com prateleiras assimétricas"></a></div>
+ <a class="category-link" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Vi%20a%20galeria%20de%20escrit%C3%B3rios%20da%20Bello%20Lar%20e%20gostaria%20de%20conversar%20sobre%20um%20escrit%C3%B3rio." target="_blank" rel="noopener noreferrer">Planejar um escritório <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</article>
+<article id="armarios">
+ <a class="cover" href="assets/images/armarios/bello-lar-armario-nicho-central-claro-18.webp" data-photo><img data-set="18" loading="lazy" width="1204" height="1600" src="assets/images/armarios/bello-lar-armario-nicho-central-claro-18.webp" alt="Armário claro com gavetas e nicho central amadeirado"><h3>Armários <svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3></a>
+ <div class="extras"><a href="assets/images/armarios/bello-lar-armario-madeira-nicho-central-31.webp" data-photo><img data-set="31" loading="lazy" width="1204" height="1600" src="assets/images/armarios/bello-lar-armario-madeira-nicho-central-31.webp" alt="Armário em acabamento de madeira com vão central"></a><a href="assets/images/armarios/bello-lar-armario-corredor-fechado-09.webp" data-photo><img data-set="9" loading="lazy" width="1204" height="1600" src="assets/images/armarios/bello-lar-armario-corredor-fechado-09.webp" alt="Portas fechadas do armário no fim do corredor"></a><a href="assets/images/armarios/bello-lar-armario-corredor-aberto-10.webp" data-photo><img data-set="9" loading="lazy" width="1204" height="1600" src="assets/images/armarios/bello-lar-armario-corredor-aberto-10.webp" alt="Prateleiras e vão vertical do armário aberto"></a><a href="assets/images/armarios/bello-lar-armario-sob-escada-36.webp" data-photo><img data-set="36" loading="lazy" width="1600" height="1204" src="assets/images/armarios/bello-lar-armario-sob-escada-36.webp" alt="Armário amadeirado que acompanha a inclinação da escada"></a></div>
+ <a class="category-link" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Vi%20a%20galeria%20de%20arm%C3%A1rios%20da%20Bello%20Lar%20e%20gostaria%20de%20conversar%20sobre%20arm%C3%A1rios%20sob%20medida." target="_blank" rel="noopener noreferrer">Planejar armários sob medida <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</article>
+<article id="divisorias-e-especiais">
+ <a class="cover" href="assets/images/divisorias-e-especiais/bello-lar-nicho-bar-vidro-ripado-led-34.webp" data-photo><img data-set="34" loading="lazy" width="1204" height="1600" src="assets/images/divisorias-e-especiais/bello-lar-nicho-bar-vidro-ripado-led-34.webp" alt="Bar com portas de vidro e fundo ripado iluminado"><h3>Divisórias e especiais <svg class="icon" aria-hidden="true"><use href="#up"/></svg></h3></a>
+ <div class="extras"><a href="assets/images/divisorias-e-especiais/bello-lar-divisoria-adega-ripado-46.webp" data-photo><img data-set="46" loading="lazy" width="1204" height="1600" src="assets/images/divisorias-e-especiais/bello-lar-divisoria-adega-ripado-46.webp" alt="Divisória ripada com adega de nichos diagonais"></a><a href="assets/images/divisorias-e-especiais/bello-lar-divisoria-vazada-geometrica-57.webp" data-photo><img data-set="57" loading="lazy" width="1204" height="1600" src="assets/images/divisorias-e-especiais/bello-lar-divisoria-vazada-geometrica-57.webp" alt="Divisória vazada com composição geométrica"></a></div>
+ <a class="category-link" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Vi%20a%20galeria%20de%20divis%C3%B3rias%20e%20especiais%20da%20Bello%20Lar%20e%20gostaria%20de%20conversar%20sobre%20divis%C3%B3rias%20e%20m%C3%B3veis%20especiais." target="_blank" rel="noopener noreferrer">Planejar divisórias e móveis especiais <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</article>
+</div>
+</section>
+
+<section id="solucoes" class="wrap space">
+<div class="compact">
+<div><p class="kicker">Soluções sob medida</p>
+<h2>Cada espaço tem uma possibilidade. <em>Cada detalhe tem um propósito.</em></h2>
+<p>No fim do corredor, portas discretas escondem prateleiras e um vão alto para guardar o que precisa ficar à mão. Abra o armário para ver por dentro.</p>
+<a class="line" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20Bello%20Lar%20sobre%20como%20aproveitar%20melhor%20o%20meu%20espa%C3%A7o." target="_blank" rel="noopener noreferrer">Descubra o potencial do seu espaço <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div>
+<div class="cabinet"><a data-zoom class="zoom" href="assets/images/armarios/bello-lar-armario-corredor-fechado-09.webp"><img data-set="9" loading="lazy" width="1204" height="1600" src="assets/images/armarios/bello-lar-armario-corredor-fechado-09.webp" alt="Portas fechadas do armário no fim do corredor"><span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><a data-zoom class="zoom" href="assets/images/armarios/bello-lar-armario-corredor-aberto-10.webp"><img data-set="9" loading="lazy" width="1204" height="1600" src="assets/images/armarios/bello-lar-armario-corredor-aberto-10.webp" alt="Prateleiras e vão vertical do armário aberto"><span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a>
+<div class="switch enhanced"><button aria-pressed="true">Fechado</button><button aria-pressed="false">Aberto</button></div></div>
+</div>
+<div class="details">
+<figure><a data-zoom class="zoom" href="assets/images/armarios/bello-lar-armario-sob-escada-36.webp"><img data-set="36" loading="lazy" width="1600" height="1204" src="assets/images/armarios/bello-lar-armario-sob-escada-36.webp" alt="Armário amadeirado que acompanha a inclinação da escada"><span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption>Sob a escada, o armário acompanha cada degrau.</figcaption></figure>
+<figure><a data-zoom class="zoom" href="assets/images/divisorias-e-especiais/bello-lar-divisoria-adega-ripado-46.webp"><img data-set="46" loading="lazy" width="1204" height="1600" src="assets/images/divisorias-e-especiais/bello-lar-divisoria-adega-ripado-46.webp" alt="Divisória ripada com adega de nichos diagonais"><span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption>A divisória também guarda as garrafas.</figcaption></figure>
+<figure><a data-zoom class="zoom" href="assets/images/armarios/bello-lar-armario-nicho-central-claro-18.webp"><img data-set="18" loading="lazy" width="1204" height="1600" src="assets/images/armarios/bello-lar-armario-nicho-central-claro-18.webp" alt="Armário claro com gavetas e nicho central amadeirado"><span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></a><figcaption>Um nicho aberto entre portas e gavetas.</figcaption></figure>
+</div>
+</section>
+<section id="qualidade" class="wrap quality">
+<video width="480" height="854" playsinline controls preload="none" aria-label="Preparação e proteção das peças, vídeo sem áudio" poster="assets/videos/preparo.webp" src="assets/videos/bello-lar-qualidade-materiais-processo.mp4"></video>
+<div><p class="kicker">Nos bastidores</p>
+<h2>A excelência começa <em>antes da montagem.</em></h2>
+<p>Veja de perto como as peças são preparadas. O cuidado com os materiais aparece até nas bordas que ficam protegidas dentro da embalagem.</p>
+<ul><li>Proteção das peças</li><li>Preparação dos componentes</li><li>Atenção aos detalhes</li></ul>
+<a class="line" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Vi%20o%20v%C3%ADdeo%20da%20Bello%20Lar%20e%20quero%20conversar%20sobre%20materiais%20e%20acabamentos%20para%20o%20meu%20projeto." target="_blank" rel="noopener noreferrer">Converse sobre os materiais <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div>
+</section>
+
+<section id="projeto" class="wrap plan">
+<div><p class="kicker">Seu projeto</p>
+<h2>O que você quer <em>transformar?</em></h2>
+<p>Conte-nos o que você imagina. Vamos conversar sobre as possibilidades.</p></div>
+<form class="enhanced" hidden >
+<p id="privacidade"><strong>Sua privacidade</strong> · O site não salva o formulário em um servidor. Ao abrir o WhatsApp, você compartilha o texto com o serviço e o link pode ficar no histórico do navegador. A Bello Lar recebe os dados quando você envia a mensagem. Evite dados sensíveis.</p>
+<div class="progress"><span role="status"></span><progress max="4" value="1" aria-label="Etapa do projeto"></progress></div>
+<fieldset><legend>Qual ambiente você quer planejar?</legend><div class="choices"><label><input type="radio" name="Ambiente" value="Cozinha" required><span>Cozinha</span></label><label><input type="radio" name="Ambiente" value="Sala" required><span>Sala</span></label><label><input type="radio" name="Ambiente" value="Dormitório" required><span>Dormitório</span></label><label><input type="radio" name="Ambiente" value="Closet" required><span>Closet</span></label><label><input type="radio" name="Ambiente" value="Banheiro" required><span>Banheiro</span></label><label><input type="radio" name="Ambiente" value="Escritório" required><span>Escritório</span></label><label><input type="radio" name="Ambiente" value="Imóvel completo" required><span>Imóvel completo</span></label><label><input type="radio" name="Ambiente" value="Outro ambiente" required><span>Outro ambiente</span></label></div></fieldset>
+<fieldset><legend>Em que fase está o projeto?</legend><div class="choices"><label><input type="radio" name="Situação" value="Imóvel novo" required><span>Imóvel novo</span></label><label><input type="radio" name="Situação" value="Reforma" required><span>Reforma</span></label><label><input type="radio" name="Situação" value="Substituição de móveis" required><span>Substituição de móveis</span></label><label><input type="radio" name="Situação" value="Projeto em planejamento" required><span>Projeto em planejamento</span></label></div></fieldset>
+<fieldset><legend>Quando você gostaria de começar?</legend><div class="choices"><label><input type="radio" name="Prazo" value="Assim que possível" required><span>Assim que possível</span></label><label><input type="radio" name="Prazo" value="Até 30 dias" required><span>Até 30 dias</span></label><label><input type="radio" name="Prazo" value="Até 90 dias" required><span>Até 90 dias</span></label><label><input type="radio" name="Prazo" value="Ainda estou planejando" required><span>Ainda estou planejando</span></label></div></fieldset>
+<fieldset><legend aria-describedby="privacidade">Como podemos chamar você?</legend>
+<label>Nome<input type="text" name="Nome" autocomplete="given-name" maxlength="60" required pattern=".*\S.*"></label>
+<label>Cidade<input type="text" name="Cidade" autocomplete="address-level2" maxlength="80" required pattern=".*\S.*"></label>
+<label>Sobre o projeto (opcional)<textarea name="Descrição" rows="2" maxlength="500"></textarea></label>
+</fieldset>
+<div class="review" hidden><h3>Confira sua mensagem</h3><p></p>
+<small>Confira os dados antes de abrir o WhatsApp. Você decide quando enviar.</small>
+<a class="btn" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Conheci%20a%20Bello%20Lar%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener noreferrer">Enviar meu projeto para a Bello Lar <svg class="icon" aria-hidden="true"><use href="#wa"/></svg></a></div>
+
+<div class="flow"><button type="button" class="back">Voltar</button><button class="btn" type="submit"><span>Continuar</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+</form>
+<noscript><a class="line" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Gostaria%20de%20planejar%20meus%20m%C3%B3veis%20com%20a%20Bello%20Lar." target="_blank" rel="noopener noreferrer">Conte sua ideia pelo WhatsApp <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></noscript>
+</section>
+<section class="end wrap">
+<h2>Vamos conversar <em>sobre o seu espaço?</em></h2>
+<a class="btn" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Conheci%20a%20Bello%20Lar%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg> Fale com a Bello Lar</a>
+</section>
+</main>
+<footer class="wrap"><a href="#inicio" aria-label="Bello Lar, voltar ao início"><img width="96" height="96" src="assets/brand/signature.webp" alt="Bello Lar"></a>
+<a href="https://www.instagram.com/bello_larsobmedida/">Instagram <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+<a href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Conheci%20a%20Bello%20Lar%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener noreferrer">(11) 96334-4769</a>
+<a class="ot" href="https://olegariotech.com.br/">Engenharia digital por <img src="assets/images/ui/olegario-tech-monograma-ot.webp" loading="lazy" width="38" height="38" alt=""> Olegario Tech</a></footer>
+<a class="float" hidden aria-label="Conversar com a Bello Lar pelo WhatsApp" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Conheci%20a%20Bello%20Lar%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg></a>
+<dialog aria-labelledby="gallery-title">
+<div class="viewer">
+<div class="bar"><h2 id="gallery-title"></h2><button aria-label="Fechar galeria" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+<div class="screen"><button aria-label="Foto anterior"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button><img alt=""><button aria-label="Próxima foto"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<div class="caption" aria-live="polite"></div>
+<div class="thumbs"></div>
+<a class="line" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Conheci%20a%20Bello%20Lar%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener noreferrer"><span></span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+</div>
+</dialog>
+</body>
+</html>
