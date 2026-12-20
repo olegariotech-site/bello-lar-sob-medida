@@ -158,6 +158,7 @@ let current = 0;
 function showStep(n, focus = true) {
   current = n;
   const last = n === steps.length;
+  one("#privacidade").hidden = n < 3;
   steps.forEach((field,i) => {
     field.hidden = field.disabled = i !== n;
   });

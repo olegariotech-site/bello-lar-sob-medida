@@ -36,6 +36,59 @@
 <script src="showroom.js" defer></script>
 </head>
 <body>
+<button type="button" id="entrada" hidden aria-label="Pular abertura da Bello Lar">
+  <img width="256" height="256" src="assets/brand/signature.webp" alt="">
+  <span>Pular abertura <span aria-hidden="true">›</span></span>
+</button>
+<script>
+// A página continua carregando por baixo da abertura. Na dúvida, exiba o site.
+(() => {
+  // Reserve espaço para os controles e adie as miniaturas durante a leitura do HTML.
+  const root = document.documentElement;
+  root.classList.add("iniciando");
+  window.addEventListener("DOMContentLoaded", () => root.classList.remove("iniciando"), {once: true});
+  const entrance = document.getElementById('entrada');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  try {
+    const key = 'bello-lar.entrada';
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch { return; }
+  if (preference.matches || location.hash || document.hidden) return;
+
+  const events = new AbortController();
+  const options = {signal: events.signal, passive: true};
+  function dismiss() {
+    clearTimeout(limit);
+    events.abort();
+    entrance.remove();
+  }
+  const limit = setTimeout(dismiss, 1750);
+  entrance.addEventListener('click', dismiss, options);
+  entrance.addEventListener('animationend', event => {
+    if (event.animationName === 'entrada-saida') dismiss();
+  }, options);
+  for (const event of ['keydown', 'wheel', 'touchmove', 'scroll', 'pagehide']) {
+    window.addEventListener(event, dismiss, options);
+  }
+  document.addEventListener('visibilitychange', dismiss, options);
+  preference.addEventListener('change', dismiss, options);
+  entrance.querySelector('img').addEventListener('error', dismiss, options);
+
+  // Distribuição em espiral para evitar fileiras ou aglomerações.
+  const count = innerWidth < 760 ? 46 : 80;
+  for (let i = 0; i < count; i++) {
+    const spark = document.createElement('i');
+    spark.style.setProperty('--angle', (i * 137.508) + 'deg');
+    spark.style.setProperty('--radius', (25 + i * 17 % 42) + 'vmax');
+    spark.style.setProperty('--delay', (i * 67 % 310) + 'ms');
+    spark.style.setProperty('--size', (1 + i % 5 * 0.55) + 'px');
+    entrance.append(spark);
+  }
+  entrance.hidden = false;
+})();
+</script>
+
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
 <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
@@ -167,19 +220,21 @@
 <div><p class="kicker">Seu projeto</p>
 <h2>O que você quer <em>transformar?</em></h2>
 <p>Conte-nos o que você imagina. Vamos conversar sobre as possibilidades.</p></div>
-<form class="enhanced" hidden>
+<form class="enhanced" hidden >
+<p id="privacidade"><strong>Sua privacidade</strong> · O site não salva o formulário em um servidor. Ao abrir o WhatsApp, você compartilha o texto com o serviço e o link pode ficar no histórico do navegador. A Bello Lar recebe os dados quando você envia a mensagem. Evite dados sensíveis.</p>
 <div class="progress"><span role="status"></span><progress max="4" value="1" aria-label="Etapa do projeto"></progress></div>
 <fieldset><legend>Qual ambiente você quer planejar?</legend><div class="choices"><label><input type="radio" name="Ambiente" value="Cozinha" required><span>Cozinha</span></label><label><input type="radio" name="Ambiente" value="Sala" required><span>Sala</span></label><label><input type="radio" name="Ambiente" value="Dormitório" required><span>Dormitório</span></label><label><input type="radio" name="Ambiente" value="Closet" required><span>Closet</span></label><label><input type="radio" name="Ambiente" value="Banheiro" required><span>Banheiro</span></label><label><input type="radio" name="Ambiente" value="Escritório" required><span>Escritório</span></label><label><input type="radio" name="Ambiente" value="Imóvel completo" required><span>Imóvel completo</span></label><label><input type="radio" name="Ambiente" value="Outro ambiente" required><span>Outro ambiente</span></label></div></fieldset>
 <fieldset><legend>Em que fase está o projeto?</legend><div class="choices"><label><input type="radio" name="Situação" value="Imóvel novo" required><span>Imóvel novo</span></label><label><input type="radio" name="Situação" value="Reforma" required><span>Reforma</span></label><label><input type="radio" name="Situação" value="Substituição de móveis" required><span>Substituição de móveis</span></label><label><input type="radio" name="Situação" value="Projeto em planejamento" required><span>Projeto em planejamento</span></label></div></fieldset>
 <fieldset><legend>Quando você gostaria de começar?</legend><div class="choices"><label><input type="radio" name="Prazo" value="Assim que possível" required><span>Assim que possível</span></label><label><input type="radio" name="Prazo" value="Até 30 dias" required><span>Até 30 dias</span></label><label><input type="radio" name="Prazo" value="Até 90 dias" required><span>Até 90 dias</span></label><label><input type="radio" name="Prazo" value="Ainda estou planejando" required><span>Ainda estou planejando</span></label></div></fieldset>
-<fieldset><legend>Como podemos chamar você?</legend>
+<fieldset><legend aria-describedby="privacidade">Como podemos chamar você?</legend>
 <label>Nome<input type="text" name="Nome" autocomplete="given-name" maxlength="60" required pattern=".*\S.*"></label>
 <label>Cidade<input type="text" name="Cidade" autocomplete="address-level2" maxlength="80" required pattern=".*\S.*"></label>
 <label>Sobre o projeto (opcional)<textarea name="Descrição" rows="2" maxlength="500"></textarea></label>
 </fieldset>
 <div class="review" hidden><h3>Confira sua mensagem</h3><p></p>
-<small>O WhatsApp vai abrir com o texto pronto. Você decide quando enviar.</small>
+<small>Confira os dados antes de abrir o WhatsApp. Você decide quando enviar.</small>
 <a class="btn" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Conheci%20a%20Bello%20Lar%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20m%C3%B3veis%20planejados." target="_blank" rel="noopener noreferrer">Enviar meu projeto para a Bello Lar <svg class="icon" aria-hidden="true"><use href="#wa"/></svg></a></div>
+
 <div class="flow"><button type="button" class="back">Voltar</button><button class="btn" type="submit"><span>Continuar</span> <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div>
 </form>
 <noscript><a class="line" href="https://wa.me/5511963344769?text=Ol%C3%A1%21%20Gostaria%20de%20planejar%20meus%20m%C3%B3veis%20com%20a%20Bello%20Lar." target="_blank" rel="noopener noreferrer">Conte sua ideia pelo WhatsApp <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></noscript>
