@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://olegariotech-site.github.io/bello-lar-sob-medida/sitemap.xml
