@@ -338,3 +338,78 @@ form{scroll-margin-top:20px}
  .iniciando:not(.js) header nav{display:none}
  .iniciando:not(.js) header .contact{display:inline-flex}
 }
+
+/* A moldura acompanha a foto e deixa os títulos e os controles livres. */
+.shelf{display:contents}
+.print{display:block;position:relative}
+.beam{
+  pointer-events:none;position:absolute;inset:0;width:100%;height:100%;
+  fill:none;stroke-linecap:round;overflow:visible;opacity:0;
+}
+.beam rect{width:100%;height:100%;stroke-dasharray:24 76;stroke:#c18b40;stroke-width:1.75}
+.beam rect:nth-child(2){stroke:#ffcd70;stroke-dasharray:15 85;stroke-width:2}
+.beam rect:last-child{stroke:#fff8da;stroke-dasharray:6 94;stroke-width:2}
+@keyframes perimetro{to{stroke-dashoffset:100}}
+@keyframes reflexo{0%,100%{opacity:0}12%,83%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .print,.zoom{
+    transition:transform .38s cubic-bezier(.2,.7,.28,1),box-shadow .36s ease;
+  }
+  .lit .print,.zoom.lit{
+    box-shadow:0 0 0 1px #c5a572b3,0 10px 24px #57300d24;
+    transform:translateY(-2px);
+  }
+  .lit .beam{filter:drop-shadow(0 0 3px #f6bd59)}
+  .lit .beam,.thumbs [aria-current=true] .beam{
+    animation:reflexo var(--pass,1.48s) ease both;
+  }
+  .lit .beam rect,.thumbs [aria-current=true] .beam rect{
+    animation:perimetro var(--pass,1.48s) ease-in-out both;
+  }
+  .thumbs{--pass:.8s}
+  .thumbs .beam{inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px)}
+}
+@media(min-width:1081px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  /* Transformar os quadros evita recalcular as linhas e recortar as fotos. */
+  .shelf .lit .print{transform:translateY(-3px) scale(1.03)}
+  @supports selector(article:has(.lit)){
+    .shelf article:has(~ article .lit) .print{transform:translateX(-5px) scale(.99)}
+    .shelf article:has(.lit) ~ article .print{transform:translateX(5px) scale(.99)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .cover:hover .print,.zoom:hover{outline:1px solid var(--wood)}
+  .cover:hover .icon{transform:none}
+}
+
+/* Contatos do rodapé */
+.networks,footer .social{display:flex;align-items:center;justify-content:center}
+.networks{gap:12px}
+footer .social{
+  min-height:50px;padding:7px 18px;gap:10px;
+  color:#f3d59d;background:#c5a57208;border:1px solid #c5a572a6;border-radius:5px;
+  font-size:14px;font-weight:600;line-height:1.25;
+  transition:box-shadow .24s,background .24s,border-color .24s;
+}
+.social .icon{width:21px;height:21px;stroke-width:1.9}
+.social small{display:block;font-size:11px;font-weight:400;color:#fcf1dc}
+footer .social:is(:hover,:focus-visible){
+  text-decoration:none;background:#e8bf7a1f;border-color:var(--gold);
+  box-shadow:0 0 15px #ddaa5421,inset 0 0 10px #ddaa5414;
+}
+@media(max-width:900px){
+  footer.wrap{grid-template-columns:auto auto}
+}
+@media(max-width:760px){
+  footer.wrap{padding:14px 12px 10px;gap:6px 10px}
+  .networks{gap:7px}
+  footer .social{font-size:13px;gap:6px;padding:6px 9px}
+  .social .icon{width:19px;height:19px}
+}
+@media(max-width:355px){
+  footer.wrap{grid-template-columns:1fr;justify-items:center}
+  footer .social{padding-inline:6px}
+}
+.light-point{position:absolute;pointer-events:none;left:50%;top:50%;width:1px;height:1px}
+article:nth-child(odd) .light-point,.details figure:nth-child(2) .light-point{top:32%}
+article:nth-child(even) .light-point,.details figure:nth-child(3) .light-point{top:68%}

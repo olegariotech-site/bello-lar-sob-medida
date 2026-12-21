@@ -98,11 +98,12 @@ function openGallery(anchor) {
   thumbs.replaceChildren(...photos.map((img,i) => {
     const button = document.createElement('button');
     if (i > 0 && photos[i - 1].dataset.set !== img.dataset.set) button.classList.add("separate");
-    button.append(img.cloneNode());
+    button.append(img.cloneNode(), makeBeam());
     button.onclick = () => selectPhoto(i);
     return button;
   }));
   prev.hidden = next.hidden = thumbs.hidden = photos.length < 2;
+  illuminate(null);
   dialogue.showModal();
   selectPhoto(photos.findIndex(img => img.src === photo.src));
 }
@@ -228,3 +229,92 @@ function watchCorner() {
 }
 watchCorner();
 window.addEventListener('resize', watchCorner);
+
+// Uma única passagem de luz. O SVG usa o perímetro real, inclusive na foto horizontal.
+function makeBeam() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const beam = document.createElementNS(ns, 'svg');
+  beam.setAttribute('class','beam');
+  beam.setAttribute('aria-hidden','true');
+  beam.setAttribute('focusable','false');
+  for (let i = 0; i < 3; i++) {
+    const edge = document.createElementNS(ns,'rect');
+    edge.setAttribute('pathLength','100');
+    beam.append(edge);
+  }
+  return beam;
+}
+
+let litCard = null;
+function illuminate(card) {
+  if (dialogue.open || reduced.matches || document.hidden) card = null;
+  if (card === litCard) return;
+  litCard?.classList.remove('lit');
+  litCard = card;
+  if (!card) return;
+  const frame = one('.print', card) || card;
+  if (!one('.beam', frame)) frame.append(makeBeam());
+  card.classList.add('lit');
+}
+
+function setupPhotoMotion() {
+  const cards = all('.cover, .zoom');
+  const pointer = matchMedia('(hover:hover) and (pointer:fine)');
+  let center, viewport, resizeFrame;
+
+  for (const card of cards) {
+    card.addEventListener('pointerenter', e => {
+      if (pointer.matches && e.pointerType !== 'touch') illuminate(card);
+    });
+    card.addEventListener('pointerleave', () => {
+      if (litCard === card) illuminate(one('.cover:focus-visible, .zoom:focus-visible'));
+    });
+    card.addEventListener('focus', () => {
+      if (card.matches(':focus-visible')) illuminate(card);
+    });
+    card.addEventListener('blur', () => {
+      if (litCard === card) illuminate(null);
+    });
+  }
+
+  function observe() {
+    center?.disconnect();
+    viewport?.disconnect();
+    illuminate(null);
+    if (reduced.matches || document.hidden || !('IntersectionObserver' in window)) return;
+    viewport = new IntersectionObserver(entries => {
+      if (entries.some(e => !e.isIntersecting && e.target === litCard)) illuminate(null);
+    });
+    cards.forEach(card => viewport.observe(card));
+    if (pointer.matches) return;
+
+    // Os pontos em alturas alternadas separam as fotos da mesma linha sem capturar gestos.
+    const inset = Math.max(0, Math.round(innerHeight / 2) - 31);
+    center = new IntersectionObserver(entries => {
+      if (one('.cover:focus-visible, .zoom:focus-visible')) return;
+      const candidates = entries.filter(e => e.isIntersecting && e.boundingClientRect.height);
+      const distance = e => Math.abs(e.boundingClientRect.top - innerHeight / 2);
+      candidates.sort((a,b) => distance(a) - distance(b));
+      if (candidates.length) illuminate(candidates[0].target.closest('a'));
+    }, {rootMargin:'-' + inset + 'px 0px'});
+    for (const card of cards) {
+      let point = one('.light-point',card);
+      if (!point) {
+        point = document.createElement('i');
+        point.className = 'light-point';
+        point.setAttribute('aria-hidden','true');
+        (one('.print',card) || card).append(point);
+      }
+      center.observe(point);
+    }
+  }
+  reduced.addEventListener('change',observe);
+  pointer.addEventListener('change',observe);
+  document.addEventListener('visibilitychange',observe);
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(observe);
+  });
+  observe();
+}
+setupPhotoMotion();
