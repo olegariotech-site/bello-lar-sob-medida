@@ -447,7 +447,7 @@ header nav{gap:clamp(15px,2vw,36px)}
  background:linear-gradient(108deg,#341c10,var(--onyx));border-left:2px solid var(--gold);
  display:flex;align-items:center;gap:16px;max-width:96%;font-size:.875rem;line-height:1.45;pointer-events:none
 }
-.story figcaption span{color:var(--gold);font:var(--serif);font-size:clamp(2.3rem,3.6vw,4rem);white-space:nowrap}
+.story figcaption span{color:var(--gold);font:600 clamp(1.85rem,2.85vw,3.2rem)/1.15 Manrope,Arial,sans-serif;letter-spacing:-.035em;white-space:nowrap}
 .story img,.ideas img{width:100%}
 .commitment h2{max-width:24ch}
 .commitment p:not(.kicker){max-width:78ch}
@@ -483,7 +483,7 @@ header nav{gap:clamp(15px,2vw,36px)}
 .timeline strong{display:block;color:var(--gold);margin-bottom:4px}
 .figures{margin:36px 0 0;padding-top:28px;border-top:1px solid #eac78d52}
 .figures div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.figures dd{margin:0 0 8px;font:var(--serif);font-size:clamp(2.25rem,5.1vw,5.4rem);color:var(--gold);letter-spacing:-.04em}
+.figures dd{margin:0 0 8px;font:400 clamp(1.75rem,3.95vw,4.2rem)/1.15 Manrope,Arial,sans-serif;color:var(--gold);letter-spacing:-.035em;white-space:nowrap}
 .source{grid-template-columns:1fr auto;gap:32px}
 .source p:not(.kicker){max-width:70ch}
 .source .line{margin:0}
@@ -533,7 +533,7 @@ footer nav a{padding-block:9px;display:flex;align-items:center;min-height:44px}
  .story figure{margin-top:12px;padding-bottom:48px}
  .story figure:before{inset:-9px -9px 19% 24%}
  .story figcaption{left:-8px;display:flex;font-size:.81rem;gap:12px}
- .story figcaption span{margin:0;font-size:2.1rem}
+ .story figcaption span{margin:0;font-size:clamp(1.45rem,6.6vw,1.75rem)}
  .principles>div{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;padding-top:18px}
  .principles svg{width:32px;margin-bottom:0}
  .principles p{grid-column:1/-1}
@@ -545,7 +545,7 @@ footer nav a{padding-block:9px;display:flex;align-items:center;min-height:44px}
  .timeline li:before{top:9px;left:1px}
  .figures{margin-top:24px;padding-top:22px;grid-template-columns:1fr;gap:16px}
  .figures div{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px}
- .figures dd{grid-column:1;grid-row:1;margin:0;font-size:clamp(1.95rem,8.5vw,2.5rem)}
+ .figures dd{grid-column:1;grid-row:1;margin:0;font-size:clamp(1.25rem,6.45vw,2rem)}
  .figures dt{font-size:.875rem;line-height:1.35}
  .ideas{align-items:start}
  footer.wrap{grid-template-columns:1fr;justify-items:center;gap:4px;padding:16px var(--pad) 10px;font-size:.875rem}
