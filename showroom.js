@@ -46,6 +46,7 @@ let pending = false;
 function scrollFrame() {
   pending = false;
   if (reduced.matches) return;
+  if (scrollY === 0) return compare(0);
   const travel = hero.offsetHeight - stage.offsetHeight;
   if (travel > 0) compare(Math.round(100 * Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / travel))));
 }
@@ -224,11 +225,10 @@ function watchCorner() {
     }
     float.classList.toggle('covered', occupied.size > 0);
   }, {rootMargin:margin});
-  all('main p,main h2,main h3,main .line,figcaption,.zoom span,.switch,video,.quality ul')
+  all('main p,main h2,main h3,main .line,figcaption,.zoom span,.switch,video,.quality ul,main summary,main li,main dl')
     .forEach(element => clearance.observe(element));
 }
-watchCorner();
-window.addEventListener('resize', watchCorner);
+
 
 // Uma única passagem de luz. O SVG usa o perímetro real, inclusive na foto horizontal.
 function makeBeam() {
@@ -317,4 +317,46 @@ function setupPhotoMotion() {
   });
   observe();
 }
-setupPhotoMotion();
+// As medições das fotos e do botão flutuante só interessam perto do portfólio.
+function enablePortfolio() {
+  watchCorner();
+  window.addEventListener('resize', watchCorner);
+  setupPhotoMotion();
+}
+const upcoming = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  upcoming.disconnect();
+  enablePortfolio();
+}, {rootMargin:'240px 0px'});
+all('main > section:not(#inicio)').forEach(section => upcoming.observe(section));
+
+// Interface local para integrações futuras. Sem fila, identificadores ou envio.
+// Consumir apenas após configurar consentimento. Nunca encaminhar o objeto DOM.
+function signalCommerce(event, section) {
+  window.dispatchEvent(new CustomEvent('bellolar:commerce', {
+    detail: Object.freeze({event, section})
+  }));
+}
+let started = false;
+form.addEventListener('input', () => {
+  if (started) return;
+  started = true;
+  signalCommerce('smart_project_start', 'projeto');
+});
+form.addEventListener('submit', () => {
+  if (!review.hidden) signalCommerce('smart_project_complete', 'projeto');
+});
+document.addEventListener('click', e => {
+  const link = e.target.closest('a');
+  if (!link) return;
+  const section = link.closest('section')?.id ||
+    (link.closest('dialog') ? 'galeria' : link.closest('footer') ? 'rodape' : 'flutuante');
+  const whatsapp = link.hostname === 'wa.me';
+  const email = link.protocol === 'mailto:';
+  if (whatsapp || email || link.matches('.btn, .social, .line')) {
+    signalCommerce('cta_click', section);
+  }
+  if (whatsapp) signalCommerce('whatsapp_click', section);
+  if (email) signalCommerce('email_click', section);
+  if (link.hasAttribute('data-quote')) signalCommerce('quote_request_click', section);
+});
